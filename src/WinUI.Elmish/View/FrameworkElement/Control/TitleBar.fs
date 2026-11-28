@@ -53,8 +53,9 @@ module TitleBarMod =
             |> node.set
 
         [<Extension>]
-        static member iconSource(node: VirtualNode<TitleBar>, value: IconSource) =
+        static member iconSource(node: VirtualNode<TitleBar>, value: IconSource, ?diffKey) =
             createDependencyProperty iconSourcePropertyId TitleBar.IconSourceProperty value
+            |> fun p -> p.useDiffKey(diffKey |> Option.orElse (Some 1))
             |> node.set
 
         [<Extension>]

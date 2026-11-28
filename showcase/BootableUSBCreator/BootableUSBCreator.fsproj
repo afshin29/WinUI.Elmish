@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+		<SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+
+		<PlatformTarget>x64</PlatformTarget>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<Platforms>x64;AnyCPU</Platforms>
+
+		<WindowsPackageType>None</WindowsPackageType>
+		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+		<WindowsAppSdkUndockedRegFreeWinRTInitialize>false</WindowsAppSdkUndockedRegFreeWinRTInitialize>
+		<WindowsAppSDKBootstrapInitialize>false</WindowsAppSDKBootstrapInitialize>
+
+		<ApplicationIcon>Assets\app.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Update="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Include="Functionality\Disk.fs" />
+		<Compile Include="Functionality\IsoAnalysis.fs" />
+		<Compile Include="Functionality\Settings.fs" />
+		<Compile Include="Functionality\Flasher.fs" />
+		<Compile Include="Views\_Shared.fs" />
+		<Compile Include="Views\View1.fs" />
+		<Compile Include="Views\View2.fs" />
+		<Compile Include="Views\View3.fs" />
+		<Compile Include="Views\View4.fs" />
+		<Compile Include="Program.fs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="DiscUtils.Core" Version="0.16.13" />
+		<PackageReference Include="DiscUtils.Iso9660" Version="0.16.13" />
+		<PackageReference Include="DiscUtils.Udf" Version="0.16.13" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\WinUI.Elmish\WinUI.Elmish.fsproj" />
+	</ItemGroup>
+
+	<!-- WinUI needs this target -->
+	<Target Name="XamlPreCompile" />
+
+</Project>
