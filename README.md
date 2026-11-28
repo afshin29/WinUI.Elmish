@@ -33,3 +33,10 @@ dotnet new winui-elmish -n MyApp
 cd .\MyApp
 dotnet restore
 ```
+
+### Showcase
+
+There is a bootable USB creator app in the showcase folder that you can run and investigate. If you want to actually 
+use it to flash USB sticks, first build it in the "Release" mode, and then run it as administrator.
+
+![USB_app_demo](./USB_Creator_demo.gif)
