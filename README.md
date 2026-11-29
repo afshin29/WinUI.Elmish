@@ -4,6 +4,14 @@
 
 <h1 align="center">WinUI.Elmish</h1>
 
+<p align="center">
+  <a href="https://www.nuget.org/packages/WinUI.Elmish">
+    <img src="https://img.shields.io/nuget/v/WinUI.Elmish" alt="NuGet Version">
+  </a>
+  <a href="https://www.nuget.org/packages/WinUI.Elmish">
+    <img src="https://img.shields.io/nuget/dt/WinUI.Elmish" alt="NuGet Downloads">
+  </a>
+</p>
 
 WinUI is a modern desktop framework for Windows 11 (and latest versions of Windows 10). This project is an Elmish implementation for WinUI with the amazing F# programming language.
 The implementation is directly tied to WinUI itself without any unnecessary abstractions, which makes the project easier to understand and maintain.
