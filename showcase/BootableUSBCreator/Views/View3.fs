@@ -93,9 +93,13 @@ let update msg model =
 
 let view (model: Model) (dispatch: Dispatch<Msg>) =
 
-    let showSmallDriveErr =
-        let overhead = max (64UL * 1024UL * 1024UL) (model.IsoInfo.SizeBytes / 50UL)
-        model.Disk.SizeBytes < model.IsoInfo.SizeBytes + overhead
+    let required =
+        match model.Config.WriteMode with
+        | Dd -> model.IsoInfo.SizeBytes
+        | Extract ->
+            let overhead = max (64UL * 1024UL * 1024UL) (model.IsoInfo.SizeBytes / 50UL)
+            model.IsoInfo.SizeBytes + overhead
+    let showSmallDriveErr = model.Disk.SizeBytes < required
 
     let radioGroup (header, enabled, buttons) =
         vstack()

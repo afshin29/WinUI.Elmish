@@ -223,7 +223,7 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
                                         .width(60)
                                         .height(60)
 
-                                    textBlock_title($"%%{progress.Percent |> int}")
+                                    textBlock_title($"{progress.Percent |> int}%%")
                                         .center()
 
                                     textBlock'($"{progress.Phase} | {progress.Message}")

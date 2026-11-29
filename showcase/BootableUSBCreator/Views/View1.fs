@@ -77,10 +77,11 @@ let update msg model =
 
     | FileSelected path ->
         { model with IsoState = AnalyzingIso path },
-        Cmd.OfTask.perform
+        Cmd.OfTask.either
             (fun path -> Task.Run(fun () -> analyzeIso path))
             path
-            (fun iso -> IsoAnalyzed (path, iso)),
+            (fun iso -> IsoAnalyzed (path, iso))
+            (fun _ -> IsoAnalyzed (path, None)),
         NoIntent
 
     | IsoAnalyzed (path, isoInfo) ->
@@ -118,6 +119,7 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
                     .maxWidth(400)
 
                 button'("Select")
+                    .isEnabled(not model.IsoState.IsAnalyzingIso)
                     .onClick(fun _ _ -> dispatch SelectFile)
             ])
 
