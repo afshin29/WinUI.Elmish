@@ -42,6 +42,7 @@ let getTitleSection (title, frontIcon) =
         .children([
             grid([], [])
                 .center()
+                .margin(Thickness(0, 4, 0, 0))
                 .children([
                     fontIcon'("\uE91F")
                         .fontSize(24)
