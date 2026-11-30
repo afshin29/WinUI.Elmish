@@ -240,7 +240,9 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
                             .cornerRadius(CornerRadius(0))
                             .borderThickness(Thickness(0))
                             .background(SolidColorBrush(Colors.Transparent))
+                            .memoizeOn(model.UserTheme)
                     )
+                    .memoizeOn((model.Subtitle |> Option.toObj) + model.UserTheme.ToString())
 
                 let (currentView, navKey) =
                     match model.View with
