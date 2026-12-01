@@ -249,6 +249,28 @@ listView()
 
 As mentioned, do not treat the condition as guard.
 
+When you know the possible values of a property, you can just directly set them with your condition:
+
+```fsharp
+button()
+    .height(if model.TallBtn then 48 else 32)
+```
+
+In this case, the diff will always set the property to one of these values with the `DependencyObject.SetValue()` method.
+
+However, consider the following:
+
+```fsharp
+button()
+    .setIf(
+        model.TallBtn,
+        fun node -> node.height(48)
+    )
+```
+
+In this case, the diff will either set this value with `DependencyObject.SetValue()`, or clears this value with `DependencyObject.ClearValue()` 
+method. Which means the height will fallback to the `Button`s dependencies, such as theme or a parent element.
+
 ### 'marker Generic
 
 But how can we limit an extension method to appear only on correct nodes? For example the `isOpen()` method on an `InfoBar` 
@@ -691,4 +713,36 @@ Example usage:
 ```fsharp
 border()
     .bindThemeResource(Border.BackgroundProperty, "CardBackgroundFillColorDefaultBrush")
+```
+
+### Window Backdrop
+
+Setting the backrop of your window is very easy. The `VirtualWindow` type has a `Backdrop` field with this type:
+
+```fsharp
+type WindowBackdrop =
+    | Acrylic
+    | Mica
+    | MicaAlt
+```
+
+which you set with its extension method:
+
+```fsharp
+type VirtualWindow with
+    
+    member window.backdrop(backdrop: WindowBackdrop) =
+        { window with
+            Backdrop = Some backdrop }
+```
+
+And this is how the reconciler and patcher use it:
+
+```fsharp
+let inline setBackdrop (window: Window) backdrop =
+    window.SystemBackdrop <-
+        match backdrop with
+        | WindowBackdrop.Acrylic -> DesktopAcrylicBackdrop() :> SystemBackdrop
+        | WindowBackdrop.Mica -> MicaBackdrop(Kind = MicaKind.Base)
+        | WindowBackdrop.MicaAlt -> MicaBackdrop(Kind = MicaKind.BaseAlt)
 ```
