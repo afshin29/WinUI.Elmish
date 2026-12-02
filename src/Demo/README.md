@@ -1,0 +1,1 @@
+This project is my testing playground. For a real-world demo refer to the source generator project or the showcase folder.
