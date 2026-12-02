@@ -18,6 +18,7 @@
 	<ItemGroup>
 		<Compile Include="Pages\Counter.fs" />
 		<Compile Include="Pages\List.fs" />
+		<Compile Include="Pages\Timer.fs" />
 		<Compile Include="Pages\Settings.fs" />
 		<Compile Include="Program.fs" />
 	</ItemGroup>

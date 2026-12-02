@@ -14,6 +14,7 @@ type AppPage =
     | CounterPageStateful
     | CounterPageStateless
     | ListPage
+    | TimerPage
     | SettingsPage
 
 type Model = 
@@ -23,6 +24,7 @@ type Model =
         CounterModelStateful: Pages.Counter.Model
         CounterModelStateless: Pages.Counter.Model option
         ListModel: Pages.List.Model
+        TimerModel: Pages.Timer.Model
         SettingsModel: Pages.Settings.Model
     }
 
@@ -32,11 +34,13 @@ type Msg =
     | TogglePane
     | CounterMsg of Pages.Counter.Msg
     | ListMsg of Pages.List.Msg
+    | TimerMsg of Pages.Timer.Msg
     | SettingsMsg of Pages.Settings.Msg
 
 let init () =
     let counterModel, counterCmd = Pages.Counter.init ()
     let listModel, listCmd = Pages.List.init ()
+    let timerModel, timerCmd = Pages.Timer.init ()
     let settingsModel, settingsCmd = Pages.Settings.init ()
 
     {
@@ -45,17 +49,20 @@ let init () =
         CounterModelStateful = counterModel
         CounterModelStateless = None
         ListModel = listModel
+        TimerModel = timerModel
         SettingsModel = settingsModel
     },
     Cmd.batch [
         Cmd.map CounterMsg counterCmd
         Cmd.map ListMsg listCmd
+        Cmd.map TimerMsg timerCmd
         Cmd.map SettingsMsg settingsCmd
     ]
 
 let update msg model =
     match msg with
     | NoOp -> model, Cmd.none
+    
     | Navigate page ->
         if page = CounterPageStateless then
             let model', cmd = Pages.Counter.init ()
@@ -65,7 +72,10 @@ let update msg model =
         else
             { model with
                 CurrentPage = page; CounterModelStateless = None }, Cmd.none
-    | TogglePane -> { model with IsPaneOpen = not model.IsPaneOpen }, Cmd.none
+    
+    | TogglePane ->
+        { model with IsPaneOpen = not model.IsPaneOpen }, Cmd.none
+    
     | CounterMsg msg' ->
         if model.CurrentPage = CounterPageStateful then
             let model', cmd = Pages.Counter.update msg' model.CounterModelStateful
@@ -75,10 +85,17 @@ let update msg model =
             let model', cmd = Pages.Counter.update msg' model.CounterModelStateless.Value
             { model with CounterModelStateless = Some model' }
             , Cmd.map CounterMsg cmd
+    
     | ListMsg msg' ->
         let model', cmd = Pages.List.update msg' model.ListModel
         { model with ListModel = model' }
         , Cmd.map ListMsg cmd
+    
+    | TimerMsg msg' ->
+        let model', cmd = Pages.Timer.update msg' model.TimerModel
+        { model with TimerModel = model' }
+        , Cmd.map TimerMsg cmd
+    
     | SettingsMsg msg' ->
         let model', cmd = Pages.Settings.update msg' model.SettingsModel
         { model with SettingsModel = model' }
@@ -112,6 +129,7 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
                         | CounterPageStateful -> Pages.Counter.view model.CounterModelStateful (CounterMsg >> dispatch) :> IVirtualNode
                         | CounterPageStateless -> Pages.Counter.view model.CounterModelStateless.Value (CounterMsg >> dispatch)
                         | ListPage -> Pages.List.view model.ListModel (ListMsg >> dispatch)
+                        | TimerPage -> Pages.Timer.view model.TimerModel (TimerMsg >> dispatch)
                         | SettingsPage -> Pages.Settings.view model.SettingsModel (SettingsMsg >> dispatch)),
                         model.CurrentPage
                     )
@@ -141,6 +159,11 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
                             .content("List")
                             .icon(fontIcon'("\uEA42"))
                             .tag(2)
+    
+                        navigationViewItem()
+                            .content("Timer")
+                            .icon(fontIcon'("\uE916"))
+                            .tag(3)
                     ])
                     .onSelectionChanged(
                         fun _ args ->
@@ -151,6 +174,7 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
                                 | :? int as tag when tag = 0 -> dispatch <| Navigate CounterPageStateful
                                 | :? int as tag when tag = 1 -> dispatch <| Navigate CounterPageStateless
                                 | :? int as tag when tag = 2 -> dispatch <| Navigate ListPage
+                                | :? int as tag when tag = 3 -> dispatch <| Navigate TimerPage
                                 | _ -> dispatch NoOp
                     )
             ]
@@ -161,5 +185,12 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
         .backdrop(model.SettingsModel.Backdrop)
         .size(700, 500)
 
+
+let subscriptions model =
+    Sub.batch [
+        Sub.map "timerPage" TimerMsg (Demo.Pages.Timer.subscribe model.TimerModel)
+    ]
+
 Program.mkProgram init update view
+|> Program.withSubscription subscriptions
 |> App.startSelfContained
