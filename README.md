@@ -27,7 +27,7 @@ Before using this library, make yourself comfortable with the Elmish architectur
 
 A brief introduction to the project is available [here](./documentation.md).
 
-The projects relies on the WinUI experimental release channel because of the following features:
+The project relies on the WinUI experimental release channel because of the following features:
  - Code-First DataTemplate creation
  - Code-First theme binding
 
