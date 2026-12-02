@@ -503,7 +503,7 @@ let internal getDataTemplate<'source, 'el when 'el :> FrameworkElement and 'el: 
 ```
 
 If you find that even with this approach, your data template is being wrapped again, it most likely means a bug in 
-WinUI itself. Again, the `TreeView` control had this issue (as of version 2.6.6).
+WinUI itself. Again, the `TreeView` control had this issue (as of version 2.7.1).
 
 You can also provide multiple templates and a function that decides which index to choose:
 

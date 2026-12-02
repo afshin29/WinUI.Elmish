@@ -31,7 +31,7 @@ The projects relies on the WinUI experimental release channel because of the fol
  - Code-First DataTemplate creation
  - Code-First theme binding
 
-As of version 2.6.6 these two features on the stable channel are only possible via XAML.
+As of version 2.7.1 these two features on the stable channel are only possible via XAML.
 
 ### Setup
 

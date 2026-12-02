@@ -15,7 +15,7 @@
 
 		<Title>An Elmish framework for WinUI 3</Title>
 
-		<Version>2.6.6-preview.2</Version>
+		<Version>2.7.1-preview.1</Version>
 
 		<Authors>Afshin Parsa</Authors>
 
@@ -261,7 +261,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Elmish" Version="5.0.2" />
-		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.6-experimental" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.1-experimental" />
 	</ItemGroup>
 
 	<!-- WinUI needs this target -->
