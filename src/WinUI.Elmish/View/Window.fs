@@ -32,7 +32,7 @@ module WindowElement =
         
         member window.config(config: WindowConfig) =
             { window with
-                Configs = window.Configs @ [config] }
+                Configs = config :: window.Configs }
         
         member window.configIf(condition: bool, config: WindowConfig) =
             if condition then window.config(config) else window
