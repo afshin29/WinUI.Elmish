@@ -63,21 +63,7 @@ let init () =
         Subtitle = None
         UserTheme = ElementTheme.Dark
     },
-    Cmd.batch [
-        Cmd.OfFunc.perform
-            (fun _ ->
-                let iconPath =
-                    System.IO.Path.Combine(
-                        AppContext.BaseDirectory,
-                        "Assets",
-                        "app.ico"
-                    )
-
-                appWindow.Value.AppWindow.SetIcon(iconPath))
-            ()
-            (fun _ -> NoOp)
-        view1Cmd
-    ]
+    view1Cmd
 
 
 let update msg model =
@@ -262,6 +248,7 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
             ])
     )
         .treatFirstElementAsTitleBar()
+        .icon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "app.ico"))
         .backdrop(WindowBackdrop.MicaAlt)
         .size(startupWidth |> int, 500)
         .requestedTheme(model.UserTheme)

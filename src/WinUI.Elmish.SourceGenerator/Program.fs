@@ -97,26 +97,11 @@ let init () =
         UserTheme = ElementTheme.Default
         Backdrop = VirtualElements.WindowBackdrop.MicaAlt
     },
-    Cmd.batch [
-        Cmd.OfFunc.perform
-            (fun _ ->
-                let iconPath =
-                    System.IO.Path.Combine(
-                        AppContext.BaseDirectory,
-                        "assets",
-                        "logo.ico"
-                    )
-
-                appWindow.Value.AppWindow.SetIcon(iconPath))
-            ()
-            (fun _ -> NoOp)
-        
-        Cmd.OfTask.either
-            (fun _ -> Task.Run(generateElementTree))
-            ()
-            (fun result -> InitCompleted (result, result))
-            (fun _ -> InitFailed)
-    ]
+    Cmd.OfTask.either
+        (fun _ -> Task.Run(generateElementTree))
+        ()
+        (fun result -> InitCompleted (result, result))
+        (fun _ -> InitFailed)
 
 let update msg model =
     match msg with
@@ -495,6 +480,7 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
             ])
     )
         .treatFirstElementAsTitleBar()
+        .icon(System.IO.Path.Combine(AppContext.BaseDirectory, "assets", "logo.ico"))
         .requestedTheme(model.UserTheme)
         .backdrop(model.Backdrop)
         .size(1000, 600)
