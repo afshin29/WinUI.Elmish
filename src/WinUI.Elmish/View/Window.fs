@@ -29,6 +29,10 @@ module WindowElement =
         member window.backdrop(backdrop: WindowBackdrop) =
             { window with
                 Backdrop = Some backdrop }
+    
+        member window.icon(iconPath: string) =
+            { window with
+                Icon = Some iconPath }
         
         member window.config(config: WindowConfig) =
             { window with
