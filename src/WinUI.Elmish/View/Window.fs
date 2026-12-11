@@ -50,6 +50,7 @@ module WindowElement =
             Size = None
             RequestedTheme = None
             Backdrop = None
+            Icon = None
             Configs = []
             Ref = None
         }

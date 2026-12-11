@@ -74,6 +74,9 @@ let renderWindow (window: VirtualWindow) =
     window.Backdrop
     |> Option.iter (setBackdrop mainWindow)
 
+    window.Icon
+    |> Option.iter (fun iconPath -> mainWindow.AppWindow.SetIcon(iconPath))
+
     window.Configs
     |> List.iter (fun config -> config mainWindow)
     

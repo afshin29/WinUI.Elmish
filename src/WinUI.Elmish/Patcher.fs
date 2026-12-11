@@ -131,5 +131,8 @@ let applyWindowDiff (window: Window) (windowDiff: WindowDiff) =
 
     windowDiff.BackdropDiff
     |> Option.iter (setBackdrop window)
+
+    windowDiff.IconDiff
+    |> Option.iter (fun iconPath -> window.AppWindow.SetIcon(iconPath))
     
     window.Content <- applyDiff window.Content windowDiff.ContentDiff

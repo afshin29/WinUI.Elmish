@@ -76,6 +76,7 @@ type VirtualWindow =
         Size: Windows.Graphics.SizeInt32 option
         RequestedTheme: ElementTheme option
         Backdrop: WindowBackdrop option
+        Icon: string option
         Configs: WindowConfig list
         Ref: Window ref option
     }
