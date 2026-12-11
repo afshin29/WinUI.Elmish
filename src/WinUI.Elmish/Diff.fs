@@ -57,8 +57,6 @@ type WindowDiff =
         SizeDiff: Windows.Graphics.SizeInt32 option
         BackdropDiff: WindowBackdrop option
         IconDiff: string option
-
-        RequestedTheme: ElementTheme option
     }
 
 
@@ -349,6 +347,4 @@ let diffWindow oldWindow newWindow =
             | Some icon1, Some icon2 when icon1 <> icon2 -> Some icon2
             | None, Some icon -> Some icon
             | _ -> None
-
-        RequestedTheme = newWindow.RequestedTheme
     }
