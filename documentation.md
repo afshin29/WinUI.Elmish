@@ -760,7 +760,7 @@ type VirtualWindow with
             Icon = Some iconPath }
 ```
 
-Before that, you needed to use an Elmish startup command (which needed a reference to main window):
+Before that, you needed to use a one-time `WindowConfig`, or, an Elmish startup command (which needed a reference to main window):
 
 ```fsharp
 let init () =
@@ -789,6 +789,13 @@ let init () =
             (fun _ -> NoOp)
         view1Cmd
     ]
+
+// or
+
+mainWindow(
+    // ...
+)
+    .config(fun w -> w.AppWindow.SetIcon(...))
 ```
 
 Now, that functionality has been moved to the reconciler and patcher:
