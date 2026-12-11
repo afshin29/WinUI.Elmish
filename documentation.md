@@ -746,3 +746,67 @@ let inline setBackdrop (window: Window) backdrop =
         | WindowBackdrop.Mica -> MicaBackdrop(Kind = MicaKind.Base)
         | WindowBackdrop.MicaAlt -> MicaBackdrop(Kind = MicaKind.BaseAlt)
 ```
+
+### Window and Taskbar Icon
+
+Starting from version `2.7.1-preview.2`, you can set your window and taskbar icon with the `icon()` extension method 
+on the `VirtualWindow`:
+
+```fsharp
+type VirtualWindow with
+    
+    member window.icon(iconPath: string) =
+        { window with
+            Icon = Some iconPath }
+```
+
+Before that, you needed to use an Elmish startup command (which needed a reference to main window):
+
+```fsharp
+let init () =
+    let view1Model, view1Cmd = View1.init appWindow startupWidth
+
+    {
+        View = FileSelectionView view1Model
+        ViewTransition = getTransition startupWidth
+        TransitionOffset = startupWidth
+        Subtitle = None
+        UserTheme = ElementTheme.Dark
+    },
+    Cmd.batch [
+        // This command will set the icon
+        Cmd.OfFunc.perform
+            (fun _ ->
+                let iconPath =
+                    System.IO.Path.Combine(
+                        AppContext.BaseDirectory,
+                        "Assets",
+                        "app.ico"
+                    )
+
+                appWindow.Value.AppWindow.SetIcon(iconPath))
+            ()
+            (fun _ -> NoOp)
+        view1Cmd
+    ]
+```
+
+Now, that functionality has been moved to the reconciler and patcher:
+
+```fsharp
+window.Icon
+|> Option.iter (fun iconPath -> mainWindow.AppWindow.SetIcon(iconPath))
+
+// and
+
+windowDiff.IconDiff
+|> Option.iter (fun iconPath -> window.AppWindow.SetIcon(iconPath))
+```
+
+In any case, make sure to copy the icon to the output directory:
+
+```xml
+<ItemGroup>
+	<None Update="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup>
+```
