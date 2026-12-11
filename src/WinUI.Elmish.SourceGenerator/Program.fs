@@ -21,7 +21,6 @@ open SourceGenerator.FileGenerator
 open Microsoft.UI.Xaml.Media.Imaging
 
 
-let mutable appWindow: Window ref = ref null
 let dialog = WeakReference<ContentDialog>(null)
 let codeTextBlock = WeakReference<RichTextBlock>(null)
 
@@ -484,7 +483,6 @@ let view (model: Model) (dispatch: Dispatch<Msg>) =
         .requestedTheme(model.UserTheme)
         .backdrop(model.Backdrop)
         .size(1000, 600)
-        .ref(appWindow)
 
 
 [<EntryPoint; STAThread>]
