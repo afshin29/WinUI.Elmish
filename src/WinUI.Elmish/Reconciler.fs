@@ -49,13 +49,15 @@ let renderWindow (window: VirtualWindow) =
         |> Option.iter (fun titleBar ->
             mainWindow.ExtendsContentIntoTitleBar <- true
             mainWindow.SetTitleBar(titleBar)
+            
             (content :?> FrameworkElement).add_ActualThemeChanged(fun sender args ->
                 mainWindow.AppWindow.TitleBar.PreferredTheme <-
                     match sender.ActualTheme with
                     | ElementTheme.Light -> TitleBarTheme.Light
                     | ElementTheme.Dark -> TitleBarTheme.Dark
-                    | _ -> TitleBarTheme.UseDefaultAppMode)
+                    | _ -> TitleBarTheme.UseDefaultAppMode
             )
+        )
 
     if window.RequestedTheme.IsSome then
         mainWindow.AppWindow.TitleBar.PreferredTheme <-

@@ -330,7 +330,7 @@ static member renderIf(node: VirtualNode<_>, condition: bool) =
 
 ### Node configs
 
-`NodeConfig` is a one time configuration of the node:
+`NodeConfig` is a one-time configuration of the node:
 
 ```fsharp
 and NodeConfig<'marker> = 'marker -> unit
@@ -625,13 +625,15 @@ if window.TreatFirstElementAsTitleBar then
     |> Option.iter (fun titleBar ->
         mainWindow.ExtendsContentIntoTitleBar <- true
         mainWindow.SetTitleBar(titleBar)
+            
         (content :?> FrameworkElement).add_ActualThemeChanged(fun sender args ->
             mainWindow.AppWindow.TitleBar.PreferredTheme <-
                 match sender.ActualTheme with
                 | ElementTheme.Light -> TitleBarTheme.Light
                 | ElementTheme.Dark -> TitleBarTheme.Dark
-                | _ -> TitleBarTheme.UseDefaultAppMode)
+                | _ -> TitleBarTheme.UseDefaultAppMode
         )
+    )
 ```
 
 So the rule is, if your main content of the window is a panel control (`Grid`, `StackPanel`, etc.) then, it's first element 
