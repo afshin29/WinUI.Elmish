@@ -56,7 +56,7 @@ Normal CLR properties such as `Border.BackgroundTransition`.
 
 `InnerChild`, `InnerChildren`:
 
-Now we're taking about special treatments, if we are representing a UI element with a virtual node, it means we also need 
+Now we're talking about special treatments, if we are representing a UI element with a virtual node, it means we also need 
 to represent their inner UI elements with inner virtual nodes. Properties such as `Border.Child` and `Panel.Children` 
 are two examples.
 
@@ -101,7 +101,7 @@ Button
 Should we destroy the `Button` and create a new one? I hope your answer is no, because we can reach to the new state 
 by only changing the foreground color. Other properties have not changed.
 
-`Dependeny` and `Clr` diffings are simple, but things get tricky when we get to the other ones.
+`Dependency` and `Clr` diffings are simple, but things get tricky when we get to the other ones.
 
 Let's look at a virtual `ListView`:
 
@@ -132,7 +132,7 @@ So what has happened here? item 10 is unchanged, item 11 was removed, items 17 a
 were switched. Turns out there are some complicated mathematics to figure out the cheapest way to reach to our new state.
 The good news is that those unique IDs will make the collection diffing efficient.
 
-Now let's look at a `Grid`s children:
+Now let's look at a `Grid`'s children:
 
 ```
 Grid
@@ -636,7 +636,7 @@ if window.TreatFirstElementAsTitleBar then
     )
 ```
 
-So the rule is, if your main content of the window is a panel control (`Grid`, `StackPanel`, etc.) then, it's first element 
+So the rule is, if your main content of the window is a panel control (`Grid`, `StackPanel`, etc.) then, its first element 
 will be treated as the title bar. You are also responsible for the correct layout of that panel. The usage is like this:
 
 ```fsharp
@@ -665,7 +665,7 @@ as the key.
 
 ### Theme changing
 
-WinUI controls have the `ResquestedTheme` property that you can use to update your theme. There is one additional setting 
+WinUI controls have the `RequestedTheme` property that you can use to update your theme. There is one additional setting 
 that you need to apply for title bar buttons. Those three buttons are managed by OS and we need to inform the OS to update 
 their theme as well. That's why the `VirtualWindow` also has that property:
 
@@ -719,7 +719,7 @@ border()
 
 ### Window Backdrop
 
-Setting the backrop of your window is very easy. The `VirtualWindow` type has a `Backdrop` field with this type:
+Setting the backdrop of your window is very easy. The `VirtualWindow` type has a `Backdrop` field with this type:
 
 ```fsharp
 type WindowBackdrop =

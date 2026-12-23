@@ -1,5 +1,5 @@
-<a href="https://github.com/afshin29/WinUI.Elmsih">
-  <img src="banner.png" alt="WinUI.Elmsih hero image" />
+<a href="https://github.com/afshin29/WinUI.Elmish">
+  <img src="banner.png" alt="WinUI.Elmish hero image" />
 </a>
 
 <h1 align="center">WinUI.Elmish</h1>
