@@ -4,7 +4,7 @@ I assume you already have a good knowledge of Elmish architecture and WinUI fram
 
 ## Virtual Node
 
-Everything starts with the `IVirtualNode` interface. What is a virtual node you ask? Imagine you had to redecorate your 
+Everything starts with the `IVirtualNode` interface. What is a virtual node, you ask? Imagine you had to redecorate your 
 home furniture, moving tables and sofas around, to see if they look good is an expensive operation, but, if you had a miniature 
 version of your home and its furniture, or if you had a 3D map of them in your computer, then you could decorate them there 
 and only move your actual furniture once you were satisfied with how they look. Those miniature/digital decorations are 
@@ -72,7 +72,7 @@ index is their key.
 Let's go back to our furniture example, suppose you change your current furniture state to a new state in a 3D software 
 and now you want to actually apply it to your home. You would calculate the minimum amount of work to get to the new state. 
 For example if only a sofa was replaced, you wouldn't take everything outside and start over, because that would be 
-very expensive (which means you do a lot work and it takes more time to reach your new state).
+very expensive (which means you do a lot of work and it takes more time to reach your new state).
 
 Same concepts apply to our virtual nodes. Elmish will generate a new virtual tree every loop. We don't want to throw 
 away our rendered UI elements and start over, because that would be very expensive (slow). We need to calculate the 
