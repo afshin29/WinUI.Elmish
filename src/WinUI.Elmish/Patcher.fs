@@ -37,6 +37,12 @@ let rec applyDiff (target: UIElement) (diff: NodeDiff) : UIElement =
         target
 
     | MemoChanged node ->
+        node.Props
+        |> List.iter (fun p ->
+            match p.Prop with
+            | InnerChildren (_, _, get) -> (get target).Clear()
+            | _ -> ())
+
         node.MemoizedPropsToUnset
         |> List.map clearPropMap
         |> patchProperties target
@@ -44,6 +50,12 @@ let rec applyDiff (target: UIElement) (diff: NodeDiff) : UIElement =
         node.Props
         |> List.map setPropMap
         |> patchProperties target
+
+        disposeAllSubscriptions target
+
+        node.Events
+        |> List.map Handle
+        |> patchEvents target
         
         target
 

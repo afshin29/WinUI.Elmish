@@ -22,3 +22,11 @@ let disposeSubscription (uiElement: UIElement) eventName =
         | true, subscription -> subscription.Dispose()
         | _ -> ()
     | _ -> ()
+
+
+let disposeAllSubscriptions (uiElement: UIElement) =
+    match elementSubscriptions.TryGetValue uiElement with
+    | true, subscriptions ->
+        subscriptions.Values |> Seq.iter (fun s -> s.Dispose())
+        subscriptions.Clear()
+    | _ -> ()
