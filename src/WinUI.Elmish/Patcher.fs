@@ -81,6 +81,7 @@ and private patchProperties (uiElement: UIElement) (diffs: PropertyDiff list) =
         | SetChildrenProp (nodes, set) ->
             nodes
             |> List.map renderNode
+            |> List.filter (isNull >> not)
             |> set uiElement
         | UpdateChildrenProp (childrenDiff, get) -> applyChildrenDiff (get uiElement) childrenDiff
         | ClearChildrenProp get -> (get uiElement).Clear()
@@ -97,9 +98,15 @@ and private applyChildrenDiff (children: IList<UIElement>) (diffs: ChildrenDiff 
         | [] -> ()
 
         | AddChild child :: rest | UpdateChild (Render child) :: rest ->
-            let childElement = renderNode child
-            children.Insert(idx, childElement)
-            moveForward rest (idx + 1)
+            match renderNode child with
+            | null -> moveForward rest idx
+            | element ->
+                children.Insert(idx, element)
+                moveForward rest (idx + 1)
+
+        // A hidden old child was never in the collection
+        | RemoveChild old :: rest when old.RenderCondition = Some false ->
+            moveForward rest idx
 
         | RemoveChild _ :: rest | UpdateChild Destroy :: rest ->
             children.RemoveAt(idx)

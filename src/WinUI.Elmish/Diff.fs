@@ -224,36 +224,29 @@ let setPropMap p =
     | CollectionItems (items, _, set, _) -> SetCollectionProp (items, set)
 
 
-let rec diffNodes oldNode newNode : NodeDiff =
-    let diffSameNodes (oldNode: IVirtualNode) (newNode: IVirtualNode) =
+let rec diffNodes (oldNode: IVirtualNode) (newNode: IVirtualNode) : NodeDiff =
+    let isVisible (node: IVirtualNode) = node.RenderCondition <> Some false
+
+    let diffSameNodes () =
         let propDiffs = diffProperties oldNode.Props newNode.Props
         let eventDiffs = diffEvents oldNode.Events newNode.Events
 
         Patch (newNode.Id, propDiffs, eventDiffs)
 
-    let tryDiffDifferentNodes (oldNode: IVirtualNode) (newNode: IVirtualNode) =
-        if oldNode.Id <> newNode.Id then
-            Some <| Replace newNode
-        else
-            None
-
-    let tryDiffMemoizedNodes (oldNode: IVirtualNode) (newNode: IVirtualNode) =
+    let tryDiffMemoizedNodes () =
         match oldNode.MemoizationKey, newNode.MemoizationKey with
         | Some key1, Some key2 when key1 = key2 -> Some MemoUnchanged
-        | Some _, Some _ -> Some <| MemoChanged newNode
+        | Some _, Some _ -> Some (MemoChanged newNode)
         | _ -> None
 
-    let tryDiffConditionalNodes (oldNode: IVirtualNode) (newNode: IVirtualNode) =
-        match oldNode.RenderCondition, newNode.RenderCondition with
-        | Some false, Some false -> Some SkipNode
-        | Some false, Some true -> Some <| Render newNode
-        | Some true, Some false -> Some Destroy
-        | _ -> None
-    
-    tryDiffDifferentNodes oldNode newNode
-    |> Option.orElse (tryDiffMemoizedNodes oldNode newNode)
-    |> Option.orElse (tryDiffConditionalNodes oldNode newNode)
-    |> Option.defaultValue (diffSameNodes oldNode newNode)
+    match isVisible oldNode, isVisible newNode with
+    | false, false -> SkipNode
+    | false, true -> Render newNode
+    | true, false -> Destroy
+    | true, true when oldNode.Id <> newNode.Id -> Replace newNode
+    | true, true ->
+        tryDiffMemoizedNodes ()
+        |> Option.defaultWith diffSameNodes
 
 
 and private diffProperties (oldProps: VirtualProperty list) (newProps: VirtualProperty list) =

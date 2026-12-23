@@ -113,6 +113,7 @@ module Common =
             | InnerChildren (nodes, set, _) ->
                 nodes
                 |> List.map renderNode
+                |> List.filter (isNull >> not)
                 |> set uiElement
             | CollectionItems (items, _, set, _) -> set uiElement items
         )
